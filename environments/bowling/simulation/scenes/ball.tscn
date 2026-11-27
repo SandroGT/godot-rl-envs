@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/generated/meshes/ball.res" id="1_ball_mesh"]
+
+[sub_resource type="SphereShape3D" id="BallShape"]
+radius = 0.108
+
+[node name="Ball" type="RigidBody3D"]
+mass = 6.5
+freeze = true
+continuous_cd = true
+linear_damp_mode = 1
+linear_damp = 0.02
+angular_damp_mode = 1
+angular_damp = 0.02
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_ball_mesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BallShape")

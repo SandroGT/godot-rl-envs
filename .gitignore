@@ -1,0 +1,85 @@
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------------------
+# Godot 4
+# ---------------------------------------------------------------------------
+# Editor cache / imported assets (regenerated on open). Keep *.import files: they are tracked.
+.godot/
+# Legacy Godot 3 folder, in case an old project gets copied in
+.import/
+# Exported builds: published as GitHub Releases, never committed
+builds/
+exports/
+*.pck
+*.exe
+*.x86_64
+*.arm64
+*.dmg
+*.app/
+# Mono/C# (only if an env ever uses C#)
+.mono/
+data_*/
+mono_crash.*.json
+
+# ---------------------------------------------------------------------------
+# RL artefacts (training runs, recordings)
+# ---------------------------------------------------------------------------
+runs/
+recordings/
+wandb/
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.pkl
+*.zip
+# Replays and logs produced by the debug tools.
+*.replay.jsonl
+interactions*.jsonl
+
+# ---------------------------------------------------------------------------
+# Local secrets / credentials
+# ---------------------------------------------------------------------------
+.env
+*.env
+export_credentials.cfg
+
+# ---------------------------------------------------------------------------
+# OS / editors
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+
+# ---------------------------------------------------------------------------
+# Published checkpoints of each environment.
+# Must stay after the *.zip / *.pt rules above to override them.
+# ---------------------------------------------------------------------------
+!environments/*/checkpoints/*.zip
+!environments/*/checkpoints/*.pt
+
+# Held only while the RL bridge imports a fresh Godot project.
+.rl-import.lock

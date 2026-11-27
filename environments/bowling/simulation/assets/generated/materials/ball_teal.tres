@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/bowling_ball.gdshader" id="1_jqp66"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_jqp66")
+shader_parameter/base_color = Color(0, 0.2, 0.26, 1)
+shader_parameter/swirl_color = Color(0.1, 0.72, 0.8, 1)
+shader_parameter/vein_color = Color(1, 0.45, 0.85, 1)
+shader_parameter/swirl_scale = null
+shader_parameter/vein_strength = null
+shader_parameter/pearl = null
+shader_parameter/pattern_seed = 23.0

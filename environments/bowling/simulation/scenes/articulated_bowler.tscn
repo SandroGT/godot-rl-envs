@@ -1,0 +1,538 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/articulated_bowler.gd" id="1_controller"]
+
+[sub_resource type="StandardMaterial3D" id="SkinMaterial"]
+albedo_color = Color(0.78, 0.55, 0.42, 1)
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="ShirtMaterial"]
+albedo_color = Color(0.03, 0.45, 0.5, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="PantsMaterial"]
+albedo_color = Color(0.07, 0.07, 0.085, 1)
+roughness = 0.75
+
+[sub_resource type="BoxMesh" id="PelvisMesh"]
+material = SubResource("PantsMaterial")
+size = Vector3(0.28, 0.2, 0.18)
+
+[sub_resource type="BoxShape3D" id="PelvisShape"]
+size = Vector3(0.28, 0.2, 0.18)
+
+[sub_resource type="BoxMesh" id="TorsoMesh"]
+material = SubResource("ShirtMaterial")
+size = Vector3(0.42, 0.45, 0.2)
+
+[sub_resource type="BoxShape3D" id="TorsoShape"]
+size = Vector3(0.42, 0.45, 0.2)
+
+[sub_resource type="SphereMesh" id="HeadMesh"]
+material = SubResource("SkinMaterial")
+radius = 0.13
+height = 0.26
+radial_segments = 24
+rings = 12
+
+[sub_resource type="SphereShape3D" id="HeadShape"]
+radius = 0.13
+
+[sub_resource type="CapsuleMesh" id="UpperArmMesh"]
+material = SubResource("ShirtMaterial")
+radius = 0.055
+height = 0.32
+radial_segments = 20
+rings = 8
+
+[sub_resource type="CapsuleShape3D" id="UpperArmShape"]
+radius = 0.055
+height = 0.32
+
+[sub_resource type="CapsuleMesh" id="ForearmMesh"]
+material = SubResource("SkinMaterial")
+radius = 0.048
+height = 0.32
+radial_segments = 20
+rings = 8
+
+[sub_resource type="CapsuleShape3D" id="ForearmShape"]
+radius = 0.048
+height = 0.32
+
+[sub_resource type="CapsuleMesh" id="HandMesh"]
+material = SubResource("SkinMaterial")
+radius = 0.052
+height = 0.16
+radial_segments = 20
+rings = 8
+
+[sub_resource type="CapsuleShape3D" id="HandShape"]
+radius = 0.052
+height = 0.16
+
+[sub_resource type="CapsuleMesh" id="ThighMesh"]
+material = SubResource("PantsMaterial")
+radius = 0.075
+height = 0.5
+radial_segments = 20
+rings = 8
+
+[sub_resource type="CapsuleShape3D" id="ThighShape"]
+radius = 0.075
+height = 0.5
+
+[sub_resource type="CapsuleMesh" id="LowerLegMesh"]
+material = SubResource("PantsMaterial")
+radius = 0.068
+height = 0.48
+radial_segments = 20
+rings = 8
+
+[sub_resource type="CapsuleShape3D" id="LowerLegShape"]
+radius = 0.068
+height = 0.48
+[node name="ArticulatedBowler" type="Node3D"]
+script = ExtResource("1_controller")
+
+[node name="Bodies" type="Node3D" parent="."]
+
+[node name="Pelvis" type="RigidBody3D" parent="Bodies"]
+position = Vector3(0, 1.03, 0)
+mass = 12
+freeze = true
+linear_damp = 0.05
+angular_damp = 0.05
+
+[node name="Mesh" type="MeshInstance3D" parent="Bodies/Pelvis"]
+mesh = SubResource("PelvisMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/Pelvis"]
+shape = SubResource("PelvisShape")
+
+[node name="Torso" type="RigidBody3D" parent="Bodies"]
+position = Vector3(0, 1.36, 0)
+mass = 25
+freeze = true
+linear_damp = 0.05
+angular_damp = 0.05
+
+[node name="Mesh" type="MeshInstance3D" parent="Bodies/Torso"]
+mesh = SubResource("TorsoMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/Torso"]
+shape = SubResource("TorsoShape")
+
+[node name="Head" type="RigidBody3D" parent="Bodies"]
+position = Vector3(0, 1.72, 0)
+mass = 5
+freeze = true
+linear_damp = 0.05
+angular_damp = 0.05
+
+[node name="Mesh" type="MeshInstance3D" parent="Bodies/Head"]
+mesh = SubResource("HeadMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/Head"]
+shape = SubResource("HeadShape")
+
+[node name="UpperArmL" type="RigidBody3D" parent="Bodies"]
+position = Vector3(-0.37, 1.43, 0)
+mass = 2.5
+freeze = true
+linear_damp = 0.05
+angular_damp = 0.05
+
+[node name="Mesh" type="MeshInstance3D" parent="Bodies/UpperArmL"]
+rotation = Vector3(0, 0, 1.570796)
+mesh = SubResource("UpperArmMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/UpperArmL"]
+rotation = Vector3(0, 0, 1.570796)
+shape = SubResource("UpperArmShape")
+
+[node name="UpperArmR" type="RigidBody3D" parent="Bodies"]
+position = Vector3(0.37, 1.43, 0)
+mass = 2.5
+freeze = true
+linear_damp = 0.05
+angular_damp = 0.05
+
+[node name="Mesh" type="MeshInstance3D" parent="Bodies/UpperArmR"]
+rotation = Vector3(0, 0, 1.570796)
+mesh = SubResource("UpperArmMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/UpperArmR"]
+rotation = Vector3(0, 0, 1.570796)
+shape = SubResource("UpperArmShape")
+
+[node name="ForearmL" type="RigidBody3D" parent="Bodies"]
+position = Vector3(-0.68, 1.43, 0)
+mass = 2
+freeze = true
+linear_damp = 0.05
+angular_damp = 0.05
+
+[node name="Mesh" type="MeshInstance3D" parent="Bodies/ForearmL"]
+rotation = Vector3(0, 0, 1.570796)
+mesh = SubResource("ForearmMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/ForearmL"]
+rotation = Vector3(0, 0, 1.570796)
+shape = SubResource("ForearmShape")
+
+[node name="ForearmR" type="RigidBody3D" parent="Bodies"]
+position = Vector3(0.68, 1.43, 0)
+mass = 2
+freeze = true
+linear_damp = 0.05
+angular_damp = 0.05
+
+[node name="Mesh" type="MeshInstance3D" parent="Bodies/ForearmR"]
+rotation = Vector3(0, 0, 1.570796)
+mesh = SubResource("ForearmMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/ForearmR"]
+rotation = Vector3(0, 0, 1.570796)
+shape = SubResource("ForearmShape")
+
+[node name="HandL" type="RigidBody3D" parent="Bodies"]
+position = Vector3(-0.91, 1.43, 0)
+mass = 1
+freeze = true
+linear_damp = 0.05
+angular_damp = 0.05
+
+[node name="Mesh" type="MeshInstance3D" parent="Bodies/HandL"]
+rotation = Vector3(0, 0, 1.570796)
+mesh = SubResource("HandMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/HandL"]
+rotation = Vector3(0, 0, 1.570796)
+shape = SubResource("HandShape")
+
+[node name="HandR" type="RigidBody3D" parent="Bodies"]
+position = Vector3(0.91, 1.43, 0)
+mass = 1
+freeze = true
+linear_damp = 0.05
+angular_damp = 0.05
+
+[node name="Mesh" type="MeshInstance3D" parent="Bodies/HandR"]
+rotation = Vector3(0, 0, 1.570796)
+mesh = SubResource("HandMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/HandR"]
+rotation = Vector3(0, 0, 1.570796)
+shape = SubResource("HandShape")
+
+[node name="ThighL" type="RigidBody3D" parent="Bodies"]
+position = Vector3(-0.1, 0.73, 0)
+mass = 9
+freeze = true
+linear_damp = 0.05
+angular_damp = 0.05
+
+[node name="Mesh" type="MeshInstance3D" parent="Bodies/ThighL"]
+mesh = SubResource("ThighMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/ThighL"]
+shape = SubResource("ThighShape")
+
+[node name="ThighR" type="RigidBody3D" parent="Bodies"]
+position = Vector3(0.1, 0.73, 0)
+mass = 9
+freeze = true
+linear_damp = 0.05
+angular_damp = 0.05
+
+[node name="Mesh" type="MeshInstance3D" parent="Bodies/ThighR"]
+mesh = SubResource("ThighMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/ThighR"]
+shape = SubResource("ThighShape")
+
+[node name="LowerLegL" type="RigidBody3D" parent="Bodies"]
+position = Vector3(-0.1, 0.245, 0)
+mass = 7
+freeze = true
+linear_damp = 0.05
+angular_damp = 0.05
+
+[node name="Mesh" type="MeshInstance3D" parent="Bodies/LowerLegL"]
+mesh = SubResource("LowerLegMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/LowerLegL"]
+shape = SubResource("LowerLegShape")
+
+[node name="LowerLegR" type="RigidBody3D" parent="Bodies"]
+position = Vector3(0.1, 0.245, 0)
+mass = 7
+freeze = true
+linear_damp = 0.05
+angular_damp = 0.05
+
+[node name="Mesh" type="MeshInstance3D" parent="Bodies/LowerLegR"]
+mesh = SubResource("LowerLegMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/LowerLegR"]
+shape = SubResource("LowerLegShape")
+
+[node name="Joints" type="Node3D" parent="."]
+
+[node name="Spine" type="Generic6DOFJoint3D" parent="Joints"]
+position = Vector3(0, 1.14, 0)
+node_a = NodePath("../../Bodies/Pelvis")
+node_b = NodePath("../../Bodies/Torso")
+angular_limit_x/lower_angle = -0.523599
+angular_limit_x/upper_angle = 0.523599
+angular_limit_x/softness = 0.8
+angular_limit_x/damping = 1.0
+angular_motor_x/enabled = true
+angular_motor_x/force_limit = 180.0
+angular_limit_y/lower_angle = -0.436332
+angular_limit_y/upper_angle = 0.436332
+angular_limit_y/softness = 0.8
+angular_limit_y/damping = 1.0
+angular_motor_y/enabled = true
+angular_motor_y/force_limit = 180.0
+angular_limit_z/lower_angle = -0.436332
+angular_limit_z/upper_angle = 0.436332
+angular_limit_z/softness = 0.8
+angular_limit_z/damping = 1.0
+angular_motor_z/enabled = true
+angular_motor_z/force_limit = 180.0
+
+[node name="Neck" type="Generic6DOFJoint3D" parent="Joints"]
+position = Vector3(0, 1.59, 0)
+node_a = NodePath("../../Bodies/Torso")
+node_b = NodePath("../../Bodies/Head")
+angular_limit_x/lower_angle = -0.436332
+angular_limit_x/upper_angle = 0.436332
+angular_limit_x/softness = 0.8
+angular_limit_x/damping = 1.0
+angular_motor_x/enabled = true
+angular_motor_x/force_limit = 180.0
+angular_limit_y/lower_angle = -0.698132
+angular_limit_y/upper_angle = 0.698132
+angular_limit_y/softness = 0.8
+angular_limit_y/damping = 1.0
+angular_motor_y/enabled = true
+angular_motor_y/force_limit = 180.0
+angular_limit_z/lower_angle = -0.349066
+angular_limit_z/upper_angle = 0.349066
+angular_limit_z/softness = 0.8
+angular_limit_z/damping = 1.0
+angular_motor_z/enabled = true
+angular_motor_z/force_limit = 180.0
+
+[node name="ShoulderL" type="Generic6DOFJoint3D" parent="Joints"]
+position = Vector3(-0.225, 1.43, 0)
+node_a = NodePath("../../Bodies/Torso")
+node_b = NodePath("../../Bodies/UpperArmL")
+angular_limit_x/lower_angle = -1.745329
+angular_limit_x/upper_angle = 1.745329
+angular_limit_x/softness = 0.8
+angular_limit_x/damping = 1.0
+angular_motor_x/enabled = true
+angular_motor_x/force_limit = 180.0
+angular_limit_y/lower_angle = -1.396263
+angular_limit_y/upper_angle = 1.396263
+angular_limit_y/softness = 0.8
+angular_limit_y/damping = 1.0
+angular_motor_y/enabled = true
+angular_motor_y/force_limit = 180.0
+angular_limit_z/lower_angle = -1.745329
+angular_limit_z/upper_angle = 1.745329
+angular_limit_z/softness = 0.8
+angular_limit_z/damping = 1.0
+angular_motor_z/enabled = true
+angular_motor_z/force_limit = 180.0
+
+[node name="ShoulderR" type="Generic6DOFJoint3D" parent="Joints"]
+position = Vector3(0.225, 1.43, 0)
+node_a = NodePath("../../Bodies/Torso")
+node_b = NodePath("../../Bodies/UpperArmR")
+angular_limit_x/lower_angle = -1.745329
+angular_limit_x/upper_angle = 1.745329
+angular_limit_x/softness = 0.8
+angular_limit_x/damping = 1.0
+angular_motor_x/enabled = true
+angular_motor_x/force_limit = 180.0
+angular_limit_y/lower_angle = -1.396263
+angular_limit_y/upper_angle = 1.396263
+angular_limit_y/softness = 0.8
+angular_limit_y/damping = 1.0
+angular_motor_y/enabled = true
+angular_motor_y/force_limit = 180.0
+angular_limit_z/lower_angle = -1.745329
+angular_limit_z/upper_angle = 1.745329
+angular_limit_z/softness = 0.8
+angular_limit_z/damping = 1.0
+angular_motor_z/enabled = true
+angular_motor_z/force_limit = 180.0
+
+[node name="ElbowL" type="Generic6DOFJoint3D" parent="Joints"]
+position = Vector3(-0.525, 1.43, 0)
+node_a = NodePath("../../Bodies/UpperArmL")
+node_b = NodePath("../../Bodies/ForearmL")
+angular_limit_x/lower_angle = 0.000000
+angular_limit_x/upper_angle = 0.000000
+angular_limit_x/softness = 0.8
+angular_limit_x/damping = 1.0
+angular_limit_y/lower_angle = 0.000000
+angular_limit_y/upper_angle = 0.000000
+angular_limit_y/softness = 0.8
+angular_limit_y/damping = 1.0
+angular_limit_z/lower_angle = 0.000000
+angular_limit_z/upper_angle = 2.443461
+angular_limit_z/softness = 0.8
+angular_limit_z/damping = 1.0
+angular_motor_z/enabled = true
+angular_motor_z/force_limit = 180.0
+
+[node name="ElbowR" type="Generic6DOFJoint3D" parent="Joints"]
+position = Vector3(0.525, 1.43, 0)
+node_a = NodePath("../../Bodies/UpperArmR")
+node_b = NodePath("../../Bodies/ForearmR")
+angular_limit_x/lower_angle = 0.000000
+angular_limit_x/upper_angle = 0.000000
+angular_limit_x/softness = 0.8
+angular_limit_x/damping = 1.0
+angular_limit_y/lower_angle = 0.000000
+angular_limit_y/upper_angle = 0.000000
+angular_limit_y/softness = 0.8
+angular_limit_y/damping = 1.0
+angular_limit_z/lower_angle = 0.000000
+angular_limit_z/upper_angle = 2.443461
+angular_limit_z/softness = 0.8
+angular_limit_z/damping = 1.0
+angular_motor_z/enabled = true
+angular_motor_z/force_limit = 180.0
+
+[node name="WristL" type="Generic6DOFJoint3D" parent="Joints"]
+position = Vector3(-0.84, 1.43, 0)
+node_a = NodePath("../../Bodies/ForearmL")
+node_b = NodePath("../../Bodies/HandL")
+angular_limit_x/lower_angle = -0.785398
+angular_limit_x/upper_angle = 0.785398
+angular_limit_x/softness = 0.8
+angular_limit_x/damping = 1.0
+angular_motor_x/enabled = true
+angular_motor_x/force_limit = 180.0
+angular_limit_y/lower_angle = 0.000000
+angular_limit_y/upper_angle = 0.000000
+angular_limit_y/softness = 0.8
+angular_limit_y/damping = 1.0
+angular_limit_z/lower_angle = -0.785398
+angular_limit_z/upper_angle = 0.785398
+angular_limit_z/softness = 0.8
+angular_limit_z/damping = 1.0
+angular_motor_z/enabled = true
+angular_motor_z/force_limit = 180.0
+
+[node name="WristR" type="Generic6DOFJoint3D" parent="Joints"]
+position = Vector3(0.84, 1.43, 0)
+node_a = NodePath("../../Bodies/ForearmR")
+node_b = NodePath("../../Bodies/HandR")
+angular_limit_x/lower_angle = -0.785398
+angular_limit_x/upper_angle = 0.785398
+angular_limit_x/softness = 0.8
+angular_limit_x/damping = 1.0
+angular_motor_x/enabled = true
+angular_motor_x/force_limit = 180.0
+angular_limit_y/lower_angle = 0.000000
+angular_limit_y/upper_angle = 0.000000
+angular_limit_y/softness = 0.8
+angular_limit_y/damping = 1.0
+angular_limit_z/lower_angle = -0.785398
+angular_limit_z/upper_angle = 0.785398
+angular_limit_z/softness = 0.8
+angular_limit_z/damping = 1.0
+angular_motor_z/enabled = true
+angular_motor_z/force_limit = 180.0
+
+[node name="HipL" type="Generic6DOFJoint3D" parent="Joints"]
+position = Vector3(-0.1, 0.94, 0)
+node_a = NodePath("../../Bodies/Pelvis")
+node_b = NodePath("../../Bodies/ThighL")
+angular_limit_x/lower_angle = -1.745329
+angular_limit_x/upper_angle = 0.785398
+angular_limit_x/softness = 0.8
+angular_limit_x/damping = 1.0
+angular_motor_x/enabled = true
+angular_motor_x/force_limit = 180.0
+angular_limit_y/lower_angle = -0.523599
+angular_limit_y/upper_angle = 0.523599
+angular_limit_y/softness = 0.8
+angular_limit_y/damping = 1.0
+angular_motor_y/enabled = true
+angular_motor_y/force_limit = 180.0
+angular_limit_z/lower_angle = -0.610865
+angular_limit_z/upper_angle = 0.610865
+angular_limit_z/softness = 0.8
+angular_limit_z/damping = 1.0
+angular_motor_z/enabled = true
+angular_motor_z/force_limit = 180.0
+
+[node name="HipR" type="Generic6DOFJoint3D" parent="Joints"]
+position = Vector3(0.1, 0.94, 0)
+node_a = NodePath("../../Bodies/Pelvis")
+node_b = NodePath("../../Bodies/ThighR")
+angular_limit_x/lower_angle = -1.745329
+angular_limit_x/upper_angle = 0.785398
+angular_limit_x/softness = 0.8
+angular_limit_x/damping = 1.0
+angular_motor_x/enabled = true
+angular_motor_x/force_limit = 180.0
+angular_limit_y/lower_angle = -0.523599
+angular_limit_y/upper_angle = 0.523599
+angular_limit_y/softness = 0.8
+angular_limit_y/damping = 1.0
+angular_motor_y/enabled = true
+angular_motor_y/force_limit = 180.0
+angular_limit_z/lower_angle = -0.610865
+angular_limit_z/upper_angle = 0.610865
+angular_limit_z/softness = 0.8
+angular_limit_z/damping = 1.0
+angular_motor_z/enabled = true
+angular_motor_z/force_limit = 180.0
+
+[node name="KneeL" type="Generic6DOFJoint3D" parent="Joints"]
+position = Vector3(-0.1, 0.49, 0)
+node_a = NodePath("../../Bodies/ThighL")
+node_b = NodePath("../../Bodies/LowerLegL")
+angular_limit_x/lower_angle = -0.087266
+angular_limit_x/upper_angle = 2.356194
+angular_limit_x/softness = 0.8
+angular_limit_x/damping = 1.0
+angular_motor_x/enabled = true
+angular_motor_x/force_limit = 180.0
+angular_limit_y/lower_angle = 0.000000
+angular_limit_y/upper_angle = 0.000000
+angular_limit_y/softness = 0.8
+angular_limit_y/damping = 1.0
+angular_limit_z/lower_angle = 0.000000
+angular_limit_z/upper_angle = 0.000000
+angular_limit_z/softness = 0.8
+angular_limit_z/damping = 1.0
+
+[node name="KneeR" type="Generic6DOFJoint3D" parent="Joints"]
+position = Vector3(0.1, 0.49, 0)
+node_a = NodePath("../../Bodies/ThighR")
+node_b = NodePath("../../Bodies/LowerLegR")
+angular_limit_x/lower_angle = -0.087266
+angular_limit_x/upper_angle = 2.356194
+angular_limit_x/softness = 0.8
+angular_limit_x/damping = 1.0
+angular_motor_x/enabled = true
+angular_motor_x/force_limit = 180.0
+angular_limit_y/lower_angle = 0.000000
+angular_limit_y/upper_angle = 0.000000
+angular_limit_y/softness = 0.8
+angular_limit_y/damping = 1.0
+angular_limit_z/lower_angle = 0.000000
+angular_limit_z/upper_angle = 0.000000
+angular_limit_z/softness = 0.8
+angular_limit_z/damping = 1.0
+

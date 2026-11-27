@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+albedo_color = Color(0.72, 0.02, 0.03, 1)
+roughness = 0.22
+clearcoat_enabled = true
+clearcoat_roughness = 0.08

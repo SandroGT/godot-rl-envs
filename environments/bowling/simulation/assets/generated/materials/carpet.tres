@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/generated/textures/carpet_albedo.png" id="1_danaa"]
+
+[resource]
+albedo_texture = ExtResource("1_danaa")
+uv1_scale = Vector3(0.71428573, 0.71428573, 1)
+texture_filter = 5

@@ -1,0 +1,32 @@
+# Normalise line endings: the repo is edited on Windows, Linux and macOS
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+
+# Godot text resources
+*.gd     text eol=lf
+*.tscn   text eol=lf
+*.tres   text eol=lf
+*.godot  text eol=lf
+*.import text eol=lf
+*.cfg    text eol=lf
+
+# Binary assets
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.webp binary
+*.glb  binary
+*.gltf text
+*.blend binary
+*.ogg  binary
+*.wav  binary
+*.ttf  binary
+*.otf  binary
+*.pdf  binary
+*.res  binary
+*.scn  binary

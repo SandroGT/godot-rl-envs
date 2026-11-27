@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/generated/meshes/pin.res" id="1_pin_mesh"]
+[ext_resource type="Script" path="res://scripts/bowling_pin.gd" id="2_pin_script"]
+
+[sub_resource type="CapsuleShape3D" id="PinShape"]
+radius = 0.06
+height = 0.38
+
+[node name="Pin" type="RigidBody3D"]
+mass = 1.5
+freeze = true
+linear_damp = 0.12
+angular_damp = 0.12
+script = ExtResource("2_pin_script")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.0095, 0)
+mesh = ExtResource("1_pin_mesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("PinShape")

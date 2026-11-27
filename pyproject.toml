@@ -1,0 +1,67 @@
+[project]
+name = "godot-rl-envs"
+version = "0.1.0"
+description = "Reinforcement-learning environments made in Godot, with example agents"
+requires-python = ">=3.10"
+dependencies = [
+    "bowling-agents==0.1.0",
+    "bowling-env==0.1.0",
+    "rl-bridge==0.1.0",
+]
+
+[dependency-groups]
+dev = ["pyright>=1.1", "pytest>=8", "ruff>=0.9"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+bowling-agents = { workspace = true }
+bowling-env = { workspace = true }
+rl-bridge = { workspace = true }
+
+[tool.uv.workspace]
+members = [
+    "common/environment-bridge",
+    "environments/bowling/gym",
+    "environments/bowling/agents",
+]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "common/environment-bridge/tests",
+    "environments/bowling/gym/tests",
+    "environments/bowling/agents/tests",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = [
+    "common/environment-bridge",
+    "environments/bowling/gym",
+    "environments/bowling/agents",
+]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["bowling_agents", "bowling_env", "rl_bridge"]
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.pyright]
+include = ["common", "environments"]
+exclude = ["**/__pycache__", "**/.pytest_cache", "**/.ruff_cache", "runs", "recordings"]
+extraPaths = [
+    "common/environment-bridge",
+    "environments/bowling/gym",
+    "environments/bowling/agents",
+]
+pythonVersion = "3.10"
+typeCheckingMode = "basic"
+reportMissingTypeStubs = false
+venvPath = "."
+venv = ".venv"

@@ -1,0 +1,169 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bowling_world.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/ball.tscn" id="2_ball"]
+[ext_resource type="PackedScene" path="res://scenes/pin.tscn" id="3_pin"]
+[ext_resource type="PackedScene" path="res://scenes/articulated_bowler.tscn" id="4_bowler"]
+[ext_resource type="PackedScene" path="res://scenes/venue/bowling_alley.tscn" id="5_venue"]
+
+[sub_resource type="BoxShape3D" id="LaneShape"]
+size = Vector3(1.05, 0.6, 20)
+
+[sub_resource type="BoxShape3D" id="ApproachShape"]
+size = Vector3(12, 1, 9)
+
+[sub_resource type="BoxShape3D" id="GutterShape"]
+size = Vector3(0.32, 0.4, 20)
+
+[sub_resource type="BoxShape3D" id="BackstopShape"]
+size = Vector3(2.1, 1.32, 0.2)
+
+[sub_resource type="BoxShape3D" id="DividerShape"]
+size = Vector3(0.21, 0.132, 18)
+
+[sub_resource type="BoxShape3D" id="KickbackShape"]
+size = Vector3(0.21, 1.27, 2.55)
+
+[sub_resource type="BoxShape3D" id="PitFloorShape"]
+size = Vector3(2.1, 0.1, 0.75)
+
+[node name="BowlingEnvironment" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Venue" parent="." instance=ExtResource("5_venue")]
+
+[node name="Cameras" type="Node3D" parent="."]
+
+[node name="Overview" type="Camera3D" parent="Cameras"]
+transform = Transform3D(1, 0, 0, 0, 0.982, 0.191, 0, -0.191, 0.982, 0, 3.3, 14.6)
+current = true
+fov = 60.0
+
+[node name="Side" type="Camera3D" parent="Cameras"]
+position = Vector3(3.5, 1.8, 9)
+rotation_degrees = Vector3(-12, 90, 0)
+
+[node name="Pins" type="Camera3D" parent="Cameras"]
+position = Vector3(0, 0.75, -5.8)
+rotation_degrees = Vector3(-8, 0, 0)
+fov = 45.0
+
+[node name="Lane" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.3, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lane"]
+shape = SubResource("LaneShape")
+
+[node name="Approach" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.5, 14.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Approach"]
+shape = SubResource("ApproachShape")
+
+[node name="LeftGutter" type="StaticBody3D" parent="."]
+position = Vector3(-0.685, -0.27, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftGutter"]
+shape = SubResource("GutterShape")
+
+[node name="RightGutter" type="StaticBody3D" parent="."]
+position = Vector3(0.685, -0.27, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightGutter"]
+shape = SubResource("GutterShape")
+
+[node name="LeftDivider" type="StaticBody3D" parent="."]
+position = Vector3(-0.95, -0.034, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftDivider"]
+shape = SubResource("DividerShape")
+
+[node name="RightDivider" type="StaticBody3D" parent="."]
+position = Vector3(0.95, -0.034, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightDivider"]
+shape = SubResource("DividerShape")
+
+[node name="LeftKickback" type="StaticBody3D" parent="."]
+position = Vector3(-0.95, 0.315, -9.275)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftKickback"]
+shape = SubResource("KickbackShape")
+
+[node name="RightKickback" type="StaticBody3D" parent="."]
+position = Vector3(0.95, 0.315, -9.275)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightKickback"]
+shape = SubResource("KickbackShape")
+
+[node name="PitFloor" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.37, -10.2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PitFloor"]
+shape = SubResource("PitFloorShape")
+
+[node name="Backstop" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.34, -10.55)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Backstop"]
+shape = SubResource("BackstopShape")
+
+[node name="BowlerMarker" type="Node3D" parent="."]
+position = Vector3(0, 0.04, 11.25)
+
+[node name="ArticulatedBowler" parent="BowlerMarker" instance=ExtResource("4_bowler")]
+
+[node name="Ball" parent="." instance=ExtResource("2_ball")]
+position = Vector3(0, 0.118, 10.8)
+
+[node name="Pins" type="Node3D" parent="."]
+
+[node name="Pin_01" parent="Pins" instance=ExtResource("3_pin")]
+position = Vector3(0, 0.2, -9)
+pin_number = 1
+
+[node name="Pin_02" parent="Pins" instance=ExtResource("3_pin")]
+position = Vector3(-0.15, 0.2, -9.26)
+pin_number = 2
+
+[node name="Pin_03" parent="Pins" instance=ExtResource("3_pin")]
+position = Vector3(0.15, 0.2, -9.26)
+pin_number = 3
+
+[node name="Pin_04" parent="Pins" instance=ExtResource("3_pin")]
+position = Vector3(-0.3, 0.2, -9.52)
+pin_number = 4
+
+[node name="Pin_05" parent="Pins" instance=ExtResource("3_pin")]
+position = Vector3(0, 0.2, -9.52)
+pin_number = 5
+
+[node name="Pin_06" parent="Pins" instance=ExtResource("3_pin")]
+position = Vector3(0.3, 0.2, -9.52)
+pin_number = 6
+
+[node name="Pin_07" parent="Pins" instance=ExtResource("3_pin")]
+position = Vector3(-0.45, 0.2, -9.78)
+pin_number = 7
+
+[node name="Pin_08" parent="Pins" instance=ExtResource("3_pin")]
+position = Vector3(-0.15, 0.2, -9.78)
+pin_number = 8
+
+[node name="Pin_09" parent="Pins" instance=ExtResource("3_pin")]
+position = Vector3(0.15, 0.2, -9.78)
+pin_number = 9
+
+[node name="Pin_10" parent="Pins" instance=ExtResource("3_pin")]
+position = Vector3(0.45, 0.2, -9.78)
+pin_number = 10
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Status" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 900.0
+offset_bottom = 180.0
+theme_override_font_sizes/font_size = 22
+text = "RL Bowling"

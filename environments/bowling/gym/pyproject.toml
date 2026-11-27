@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bowling-env"
+version = "0.1.0"
+description = "Bowling: a physical bowler in Godot, as a Gymnasium environment"
+requires-python = ">=3.10"
+dependencies = ["rl-bridge==0.1.0", "gymnasium>=1.0", "numpy>=1.24"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["bowling_env*"]

@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rl-bridge"
+version = "0.1.0"
+description = "Minimal Python-to-Godot reinforcement-learning bridge"
+requires-python = ">=3.10"
+dependencies = ["gymnasium>=1.0", "numpy>=1.24", "typing-extensions>=4.6"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["rl_bridge*"]
